@@ -1,43 +1,151 @@
-# Glowtive — Mobile App
+# Glowtive — Mobile Application
 
-React Native + Expo (JavaScript). Talks to **glowtive-server** (Express + SQLite + OpenAI).
+Glowtive is an AI-powered mobile application that identifies beauty and skincare products, analyzes their ingredients, and recommends suitable alternatives based on user allergies, price, and organic preferences.
 
-## Run
-1. Start the server first (see `../glowtive-server/README.md`) → it listens on port **4000**.
-2. Then:
+Developed as a graduation project at King Saud University.
+
+## Technologies
+
+- React Native
+- Expo
+- JavaScript
+- REST API
+- Expo Camera
+- Expo Image Picker
+
+## System Requirements
+
+- macOS
+- Node.js 22.13 or newer
+- npm
+- Visual Studio Code
+- iPhone with Expo Go installed
+- Internet connection
+
+## Local Installation
+
+Before running the mobile application, start the backend server by following the instructions in:
+
+`../glowtive-server/README.md`
+
+The backend server runs on port 4000.
+
+Install the mobile application dependencies:
+
 ```bash
 npm install
-npx expo start
-```
-Scan the QR code with **Expo Go** (phone on the same Wi-Fi as the computer).
-The app finds the server automatically at `http://<computer-ip>:4000`.
-If you use `--tunnel` or a deployed server, set `EXPO_PUBLIC_API_URL` in `.env` (see `.env.example`).
-
-## Flow (matches the report)
-```
-Splash → Onboarding → Welcome → Sign Up → OTP code → Main page
-                               Sign In → OTP → Main page · Forgot password → OTP → Reset password
-Main page = What are you looking for? (category) → Allergies → Smart scanning (Camera / Gallery)
-  → AI reads the components → Product detected → Product analysis (ingredients + Analyze)
-  → Find alternatives → results (Filter: Cheaper / Organic / both, Sort, Load more) → Product details
-Profile → Edit profile · My allergies · Scan history · Sign out
 ```
 
-## Structure
-```
-App.js                        fonts + providers + navigation
-src/api/client.js             API calls, token storage, server URL
-src/context/AppContext.js     signed-in user + auth/profile/preferences actions
-src/utils/validation.js       phone / name / password / letters-only rules
-src/navigation/               stack navigator
-src/screens/auth/             SignUp, SignIn, ForgotPassword, Otp, ResetPassword
-src/screens/setup/            LookingFor, Priorities, Allergies
-src/screens/scan/             ScanIntro, ScanUpload, Scanner (camera)
-src/screens/product/          ProductDetected, ProductDetail, SearchResults (+ filter sheet)
-src/screens/main/             MainScreen (tabs), HomeTab, ProfileTab, EditProfile
-src/components/               shared UI kit
-src/theme/                    colors + fonts
+Start the Expo development server:
+
+```bash
+npx expo start -c
 ```
 
-## Build a real app (APK / iPhone)
-`npx expo run:android` (Android Studio) or EAS Build (`npx eas build`). For a release build use a deployed **https** server URL.
+Scan the displayed QR code using your iPhone camera and open the application in Expo Go.
+
+Ensure that the computer and iPhone are connected to the same Wi-Fi network.
+
+## Backend Connection
+
+The mobile application communicates with the Glowtive backend through REST API requests.
+
+The application automatically detects the local server address.
+
+If manual configuration is required, set `EXPO_PUBLIC_API_URL` in the `.env` file using `.env.example` as a template.
+
+## Application Features
+
+- User registration and authentication.
+- Four-digit OTP verification.
+- Password recovery.
+- Product category selection.
+- Optional allergy information management.
+- Product image capture using the device camera.
+- Product image upload from the gallery.
+- AI-powered product recognition.
+- Ingredient analysis and allergy detection.
+- Potential irritant warnings.
+- Alternative product recommendations.
+- Cheaper and organic filters.
+- Product details.
+- Account information management.
+- Sign out.
+
+## Application Navigation
+
+1. Launch the application.
+2. Create an account or sign in.
+3. Verify the four-digit OTP.
+4. Select a product category.
+5. Provide allergy information if applicable.
+6. Capture or upload a product image.
+7. View the recognized product.
+8. View the product ingredient analysis.
+9. Explore alternative recommendations.
+10. Apply cheaper or organic filters if desired.
+11. View alternative product details.
+
+Allergy information is optional and can be updated through the user profile.
+
+## OTP Verification
+
+The application operates in OTP demonstration mode.
+
+The four-digit verification code is displayed in the application and printed in the backend terminal.
+
+Actual SMS delivery is not enabled in demonstration mode.
+
+## Project Structure
+
+```text
+App.js
+src/
+  api/
+  context/
+  utils/
+  navigation/
+  screens/
+    auth/
+    setup/
+    scan/
+    product/
+    main/
+  components/
+  theme/
+```
+
+- `api/`: Backend communication and API requests.
+- `context/`: Application state and user information.
+- `utils/`: Input validation and utility functions.
+- `navigation/`: Application navigation.
+- `screens/`: Application screens and user interfaces.
+- `components/`: Reusable interface components.
+- `theme/`: Application colors and fonts.
+
+## Troubleshooting
+
+### Application cannot connect to the server
+
+- Ensure the backend server is running.
+- Verify that both devices are connected to the same Wi-Fi network.
+- Restart the Expo development server.
+
+### Camera or gallery access is unavailable
+
+- Allow camera and photo library permissions on the device.
+
+### Product recognition fails
+
+- Use a clear image of the product.
+- Verify the internet connection.
+- Ensure that the backend AI service is configured correctly.
+
+### OTP verification fails
+
+- Verify the displayed code.
+- Request a new verification code if necessary.
+
+## GitHub Repository
+
+https://github.com/Glowtive/Glowtive
