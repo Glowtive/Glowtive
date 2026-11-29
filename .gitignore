@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.expo/
+.DS_Store
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+glowtive-server/data/
+glowtive-server/uploads/
+*.log

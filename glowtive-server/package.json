@@ -1,0 +1,33 @@
+{
+  "name": "glowtive-server",
+  "version": "1.0.0",
+  "description": "Glowtive API — Express + SQLite + OpenAI",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/index.js",
+    "dev": "nodemon --exec \"node --disable-warning=ExperimentalWarning\" src/index.js",
+    "seed": "node --disable-warning=ExperimentalWarning src/seed/seed.js",
+    "fetch-real-products": "node src/seed/fetch-real-products.js",
+    "perf": "node src/perf/performance-test.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.7",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.1",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "morgan": "^1.12.1",
+    "multer": "^2.4.0",
+    "openai": "^7.32.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}
