@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { View, Text, StyleSheet, Pressable, Image, useWindowDimensions, InteractionManager } from 'react-native';
+import { View, Text, StyleSheet, Pressable, Image, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { CameraView, useCameraPermissions } from 'expo-camera';
@@ -30,11 +30,12 @@ export default function ScannerScreen({ navigation, route }) {
 
   // photo from the gallery screen → analyze once the screen has finished opening
   useEffect(() => {
-    if (!route.params?.photoUri) return;
-    const task = InteractionManager.runAfterInteractions(() => analyze(route.params.photoUri));
-    return () => task.cancel();
-  }, []);
-
+  if (!route.params?.photoUri) return;
+  const task = requestIdleCallback(() => {
+    analyze(route.params.photoUri);
+  });
+  return () => cancelIdleCallback(task);
+}, []);
   // uploads the photo → server asks the AI (OpenAI) → product or "not a product"
   const analyze = async (uri) => {
     const controller = new AbortController();
